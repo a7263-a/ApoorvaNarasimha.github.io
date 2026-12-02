@@ -1,6 +1,6 @@
 // Synthesised sound: teleport music, speech blips and clicks. On by default, but browsers keep it silent
 // until the visitor first clicks, taps or presses a key; the Sound button in the top bar turns it off.
-let ctx = null, on = false, master = null;
+let ctx = null, on = false, master = null, gestured = false; // gestured: the visitor has clicked, tapped or typed
 
 function ensure() {
   if (ctx) return ctx;
@@ -12,7 +12,7 @@ function ensure() {
 }
 
 function tone(freq, { at = 0, dur = 0.06, type = 'square', slide = 0, gain = 1 } = {}) {
-  if (!on || !ensure()) return;
+  if (!on || !gestured || !ensure()) return; // blips before the first gesture are dropped, not piled up
   const t = ctx.currentTime + at;
   const o = ctx.createOscillator(), g = ctx.createGain();
   o.type = type; o.frequency.setValueAtTime(freq, t);
@@ -35,8 +35,10 @@ const PHRASES = {
   back: { notes: [[0, 69, 0.12], [0.11, 74, 0.14], [0.22, 78, 0.45]] },
 };
 let phraseOut = null; // the phrase that is playing, so a new one can take over softly
+let missed = null; // the last phrase asked for before the browser let audio start; played once it does
 function phrase(name) {
-  if (!on || !ensure() || ctx.state !== 'running') return 0;
+  if (!on || !ensure()) return 0;
+  if (ctx.state !== 'running') { missed = name; return 0; }
   const p = PHRASES[name] || PHRASES.back, t0 = ctx.currentTime + 0.02;
   if (phraseOut) phraseOut.gain.setTargetAtTime(0, ctx.currentTime, 0.04);
   const out = ctx.createGain(), soft = ctx.createBiquadFilter();
@@ -60,10 +62,20 @@ function phrase(name) {
   return end;
 }
 
+// Browsers keep audio suspended until a click, tap or key press. Try on every such gesture until it runs,
+// then play the entrance the visitor missed so it is clear the sound is on.
+function unlock(e) {
+  if (e) gestured = true;
+  if (!on || !ensure()) return;
+  if (ctx.state === 'running') return;
+  ctx.resume().then(() => { if (on && missed) { const m = missed; missed = null; phrase(m); } }).catch(() => {});
+}
+for (const ev of ['pointerdown', 'touchend', 'keydown', 'click']) addEventListener(ev, unlock, { capture: true, passive: true });
+
 export const sound = {
   phrase,
   get on() { return on; },
-  set(v) { on = v; if (on && ensure() && ctx.state === 'suspended') ctx.resume(); },
+  set(v) { on = v; if (!on) missed = null; else unlock(); },
   // speech: one soft blip per couple of characters, pitch nudged by the letter
   blip(ch) { if (!/[a-z0-9]/i.test(ch)) return; tone(420 + (ch.toLowerCase().charCodeAt(0) % 12) * 18, { dur: 0.045, gain: 0.55 }); },
   chime() { [660, 880, 1320].forEach((f, i) => tone(f, { at: i * 0.07, dur: 0.12, gain: 0.7 })); },

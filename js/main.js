@@ -34,8 +34,7 @@ applyMotion();
 let soundWanted = prefs.sound ?? true; // on unless the visitor turns it off; silent until their first click, tap or key
 function applySound() { $('#sound-toggle').setAttribute('aria-pressed', String(soundWanted)); }
 $('#sound-toggle').addEventListener('click', () => { soundWanted = !soundWanted; sound.set(soundWanted); prefs.sound = soundWanted; savePrefs(); applySound(); sound.chime(); });
-// Browsers only let audio start from a gesture: unlock on the first click, key or touch.
-if (soundWanted) for (const ev of ['click', 'keydown', 'touchend']) addEventListener(ev, () => { if (soundWanted) sound.set(true); }, { once: true, capture: true });
+sound.set(soundWanted); // browsers still hold it silent until the first click, tap or key; sound.js unlocks it then
 applySound();
 addEventListener('host:teleport', (e) => sound.phrase(e.detail)); // a short phrase every time she appears somewhere
 addEventListener('click', (e) => { if (e.target.closest('.block')) sound.click(); });
