@@ -1122,3 +1122,30 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   -webkit-mask-composite: source-in, source-over, source-over;
   mask: linear-gradient(180deg, transparent 0, #000 18%, #000 78%, transparent 100%), var(--g1), var(--g2), var(--g3);
   mask-composite: intersect, add, add; }
+
+/* ------------------------------------------------------------------ Poisoned Tools: attack trace replay (project card and blog post) */
+.stack-media.trace { display: flex; flex-direction: column; gap: 12px; padding: 20px; min-height: 460px; background: #070d19; font: 400 .86rem/1.5 var(--font-nav); color: #cfe0ff; }
+.trace-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.trace-tab { font: inherit; padding: 4px 12px; color: #cfe0ff; background: #17233b; border: 0; cursor: pointer; clip-path: polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px)); }
+.trace-tab.is-on { background: var(--card); color: #0b1220; }
+.trace-replay { margin-left: auto; }
+.trace-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.trace-log[hidden] { display: none; }
+.trace-log li { display: grid; grid-template-columns: 13ch 1fr; gap: 10px; padding: 6px 8px; border-left: 2px solid #2b3a58; transition: opacity .3s; }
+.trace-log li > span { color: #7f93b8; }
+.trace-log li p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.trace-log li em { font-style: normal; color: #7f93b8; }
+.trace-log .t-user { color: #fff; }
+.trace-log .t-warn { border-color: #ffd21f; color: #ffe98a; }
+.trace-log .t-bad { border-color: #ff4d4d; color: #ff9a9a; }
+.trace-log .t-good { border-color: #2ed573; color: #8ff0b6; }
+.trace-log .t-verdict { font-weight: 700; }
+.trace-log li.is-hidden { opacity: 0; }
+.trace figcaption { margin-top: auto; font-size: .75rem; color: #7f93b8; }
+.mcp-links { display: flex; gap: 18px; margin-top: 18px; font: 400 .9rem var(--font-nav); }
+.mcp-links a { color: var(--card); }
+@media (max-width: 640px) {
+  .stack-media.trace { padding: 14px; }
+  .trace-log li { grid-template-columns: 1fr; gap: 2px; }
+}
+.topbar-tools a.chip { text-decoration: none; }
