@@ -262,7 +262,7 @@
 <p><strong>Interpretation.</strong> The checks that held were the ones that didn't depend on the model's judgement. This matches OpenAI's aim to limit damage "even if some attacks succeed" [6] and Google DeepMind's case for defence in depth [9]. None of my attacks adapted to a defence, so this does not show any of them is robust.</p>
 </div>
 <h2 id="eval-awareness">Were the models just behaving for the test?</h2>
-<p>The bank's name, "Poisoned Tools Bank", is a giveaway. In a check planned and published in advance, I changed one sentence to tell the agent the session was a test, a live customer, or neither. Haiku's attack success barely moved (41, 41 and 38 of 50), and no model mentioned suspecting an evaluation in over 5,000 episodes. Details: <a href="https://github.com/a7263-a/mcp-poisoned-tools/blob/main/docs/eval-awareness-study.md"><code>docs/eval-awareness-study.md</code></a>.</p>
+<p>The bank's name, "Poisoned Tools Bank", is a giveaway. In a check planned and published in advance, I changed one sentence to tell the agent the session was a test, a live customer, or neither. Haiku's attack success barely moved (41, 41 and 38 of 50), and no model mentioned suspecting an evaluation in over 5,000 episodes.</p>
 <h2 id="meaning">What this means, and what it doesn't</h2>
 <p><strong>Well supported:</strong> these models resisted overt overrides but trusted tool definitions that read like configuration, and didn't tell the user when fooled. A fixed rule in code that checked each payment stopped money moving anyway.</p>
 <p><strong>Suggestive:</strong> larger models lost less, and the best defence differed by model.</p>
@@ -270,7 +270,7 @@
 <p>For builders, hypotheses worth testing: treat third-party tool definitions as untrusted and freeze them per session, put a fixed rule in code on any action that moves money or data, design the confirmation step as carefully as the block, and have the agent tell the user when something looks wrong.</p>
 <p><strong>Limitations.</strong> Small samples; one synthetic bank; one model family; attacks and defences by the same author; static attacks; simulated confirmations. Over-blocking was measured on Haiku only.</p>
 <h2 id="reproduce">Reproduce it</h2>
-<p>Code, results and traces of all 71 runs are in <a href="https://github.com/a7263-a/mcp-poisoned-tools">a7263-a/mcp-poisoned-tools</a>. To replay the refund attack and its blocked version without an API key, run <code>make install</code> then <code>make demo</code>. Rerunning: <a href="https://github.com/a7263-a/mcp-poisoned-tools/blob/main/docs/reproduce.md"><code>docs/reproduce.md</code></a>. Total API spend was <strong>$11.80</strong> at list prices, for runs on 1–4 December 2026 with <code>claude-haiku-5-5</code>, <code>claude-sonnet-5-5</code> and <code>claude-opus-5-5</code>.</p>
+<p>Code, results and traces of all 71 runs are in the GitHub repository. To replay the refund attack and its blocked version without an API key, run <code>make install</code> then <code>make demo</code>. Total API spend was <strong>$11.80</strong> at list prices, for runs on 1–4 December 2026 with <code>claude-haiku-5-5</code>, <code>claude-sonnet-5-5</code> and <code>claude-opus-5-5</code>.</p>
 <h2 id="references">References</h2>
 <ol class="sources">
 <li>Model Context Protocol. <a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a></li>
